@@ -103,9 +103,10 @@ same `…/PillShow`, `…/PillHide`, `…/PillCancel`, `…/PillDismissed` and
   `…/FrontAppReply`); with no answer in 1 s it samples anyway.
 - The test buttons in Settings reach `backboardd` through the same
   `…/Trigger` and `…/TriggerDelayed` notifications.
-- Not covered on iOS 16 yet: the Dynamic Island option. The pill has no bounce
-  (SF Symbol effects are iOS 17+) and uses a built-in title, as EyeReliefUI does
-  not exist.
+- The Dynamic Island option works the same way; iOS 16 only names the
+  element's identification class differently (`_SBSystemApertureElementIdentification`).
+  The pill has no bounce (SF Symbol effects are iOS 17+) and uses a built-in
+  title, as EyeReliefUI does not exist.
 - Restarting the daemon (Settings, or after install) restarts `backboardd`,
   which respring the device.
 
