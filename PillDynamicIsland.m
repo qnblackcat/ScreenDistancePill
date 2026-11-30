@@ -2,8 +2,8 @@
 // SpringBoard's System Aperture (the Dynamic Island) instead of the pill, and
 // swaps its icon for a check mark when the phone is far enough away.
 //
-// All of it is private and was worked out on iOS 17, so every class is looked
-// up by name and anything missing just means the pill is used instead.
+// All of it is private and was worked out on iOS 17 (and checked on 16), so
+// every class is looked up by name and anything missing just means the pill is used instead.
 // Runs inside SpringBoard.
 
 #import <UIKit/UIKit.h>
@@ -61,6 +61,12 @@ static NSArray<UIImageView *> *islandIconViews;
 // grow into the status bar's icons.
 #define QD_ISLAND_MINIMAL_SIZE CGSizeMake(22, 22)
 #define QD_ISLAND_MINIMAL_ICON_HEIGHT 15
+
+// The element's identification class; iOS 16 has the same class under its
+// older name.
+static Class islandIdentificationClass(void) {
+	return NSClassFromString(@"SBSAElementIdentification") ?: NSClassFromString(@"_SBSystemApertureElementIdentification");
+}
 
 // The stock element, plus our own edge outsets. Made on first use.
 static Class islandElementClass(Class base) {
@@ -162,7 +168,7 @@ static id islandController(BOOL *sawWindowScene) {
 	return controller;
 }
 
-// Everything here was worked out on iOS 17. A later System Aperture may have
+// Everything here was worked out on iOS 17 and 16. A later System Aperture may have
 // changed these private methods, and calling one that is gone would crash
 // SpringBoard, so check each one first and use the pill if any is missing.
 static BOOL islandUsable(id controller) {
@@ -171,13 +177,13 @@ static BOOL islandUsable(id controller) {
 		return NO;
 	}
 	if (@available(iOS 18.0, *)) {
-		QDDebugLog(@"Dynamic Island mode is only checked on iOS 17, using the pill");
+		QDDebugLog(@"Dynamic Island mode is only checked on iOS 16 and 17, using the pill");
 		return NO;
 	}
 	Class elementClass = NSClassFromString(@"SBActivityProvidedContentElement");
 	Class contentClass = NSClassFromString(@"SBUISystemApertureContentProvider");
 	Class imageClass = NSClassFromString(@"SBUISystemApertureCustomContentProvider");
-	Class identificationClass = NSClassFromString(@"SBSAElementIdentification");
+	Class identificationClass = islandIdentificationClass();
 	if (![controller respondsToSelector:@selector(registerElement:)]
 		|| ![identificationClass instancesRespondToSelector:@selector(initWithClientIdentifier:elementIdentifier:)]
 		|| ![elementClass instancesRespondToSelector:@selector(initWithIdentifier:contentProvider:)]
@@ -206,7 +212,7 @@ BOOL QDIslandShow(void) {
 	Class contentClass = NSClassFromString(@"SBUISystemApertureContentProvider");
 	Class imageClass = NSClassFromString(@"SBUISystemApertureCustomContentProvider");
 	// the element wants an identification object (client + element id), not a string
-	Class identificationClass = NSClassFromString(@"SBSAElementIdentification");
+	Class identificationClass = islandIdentificationClass();
 	UIImageView *leadingPicture = [[UIImageView alloc] initWithImage:islandCanvas(NO, QD_ISLAND_LEADING_SIZE, QD_ISLAND_LEADING_MARGIN, QD_ISLAND_LEADING_ICON_HEIGHT)];
 	leadingPicture.contentMode = UIViewContentModeLeft;
 	islandSizedView(leadingPicture, QD_ISLAND_LEADING_SIZE);

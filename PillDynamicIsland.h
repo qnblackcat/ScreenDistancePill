@@ -2,7 +2,7 @@
 #import <Foundation/Foundation.h>
 
 // Puts the warning (an orange eye) in the Dynamic Island. NO if it can't be
-// used here (no Dynamic Island, not iOS 17, a private method missing): the
+// used here (no Dynamic Island, not iOS 16 or 17, a private method missing): the
 // caller shows the pill instead.
 BOOL QDIslandShow(void);
 // Changes the icon to a green check mark; the element stays until removed.
